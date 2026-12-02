@@ -26,6 +26,7 @@ def get_user(id:int,db:Session=(Depends(get_db))):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="No such user")
     return user
 
+#remove user
 @router.delete("/removeUser/{id}",status_code=status.HTTP_204_NO_CONTENT)
 def deleteUser(id:int,db:Session=Depends(get_db),current_user:int=Depends(oauth.get_the_user)):
     user=db.query(model.registration).filter(model.registration.id==id)
