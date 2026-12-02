@@ -18,3 +18,8 @@ class registration(base):
     email=Column(String,unique=True,nullable=False)
     password=Column(String,nullable=False)
     created_at=Column(TIMESTAMP(timezone=True),nullable=False,server_default=text("now()"))
+
+class Vote(base):
+    __tablename__="votes"
+    post_id=Column(Integer,ForeignKey(Post.id, ondelete="CASCADE"),primary_key=True)
+    user_id=Column(Integer,ForeignKey(registration.id, ondelete="CASCADE"),primary_key=True)
