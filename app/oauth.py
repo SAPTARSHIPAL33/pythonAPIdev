@@ -37,4 +37,3 @@ def get_the_user(token:str=Depends(oauth2_scheme),db:Session=Depends(database.ge
             detail="Could not vaild credentials", headers={"WWW-Authenticate":"Bearer"})
     info=verify_access_token(token,credentials_exception )
     user = db.query(model.registration).filter(model.registration.id==info.id).first()
-    return user

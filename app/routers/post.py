@@ -14,12 +14,14 @@ def root():       #async is totally optional but it is used where to handle mult
     return ("This is my social media web server")
 
 #this is the feed of social media
-@router.get("/posts",response_model=List[schemas.response])
+@router.get("/posts",response_model=List[schemas.PostOut])
 def feed(db: Session=Depends(get_db),user:int=Depends(oauth.get_the_user),limit:int=10,skip:int=0, search:Optional[str]=""):
-    post=db.query(model.Post).filter(model.Post.content.contains(search)).limit(limit).offset(skip).all()
-    # cursor.execute("SELECT * from posts") #to write a single line command we use "", but to write a multiple line command we use """ """"
-    # posts=cursor.fetchall()
-    return(post)
+    # post=db.query(model.Post).filter(model.Post.content.contains(search)).limit(limit).offset(skip).all()
+    # #cursor.execute("SELECT * from posts") #to write a single line command we use "", but to write a multiple line command we use """ """"
+    # #posts=cursor.fetchall()
+    posts = db.query(models.Post, func.count(models.Vote.post_id).label("votes")).join(
+        models.Vote, models.Vote.post_id == models.Post.id, isouter=True).group_by(models.Post.id).filter(models.Post.title.contains(search)).limit(limit).offset(skip).all()
+    return posts
 
 #we should have a field to post anything like title, content caption 
 #but here we simply writting body so there is no proper field maintained as a result everything that will be written will be involved here so we
